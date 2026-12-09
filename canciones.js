@@ -39,6 +39,19 @@ const CANCIONES = [
     ],
     partituras: ["Me muero por besarte Partitura.pdf"],
   },
+  {
+    nombre: "Tuna Rosa",
+    carpeta: "Tuna Rosa",
+    letras: [
+      "Tuna Rosa La manta rosa al coll LETRA.pdf",
+      "Tuna Rosa Vals popurri rosa LETRA.pdf",
+    ],
+    audios: [
+      "Tuna Rosa La manta rosa al coll.mp3",
+      "Tuna Rosa Vals popurri rosa.mp3",
+    ],
+    partituras: [],
+  },
   //   {
   //     nombre: "Pruebas",
   //     carpeta: "Pruebas",
