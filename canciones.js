@@ -52,6 +52,20 @@ const CANCIONES = [
     ],
     partituras: [],
   },
+  {
+    nombre: "Abracadabra",
+    carpeta: "Abracadabra",
+    letras: ["Abracadabra LETRA.pdf"],
+    audios: [],
+    partituras: [],
+  },
+{
+    nombre: "Yo viviré - Yo sobrevivo",
+    carpeta: "Yo viviré - Yo sobrevivo",
+    letras: ["Yo viviré - Yo sobrevivo LETRA.pdf"],
+    audios: [],
+    partituras: [],
+  },
   //   {
   //     nombre: "Pruebas",
   //     carpeta: "Pruebas",
