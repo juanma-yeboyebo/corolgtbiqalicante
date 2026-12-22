@@ -133,27 +133,20 @@ async function abrirPantallaCompleta(url) {
     crear("p", { className: "pdf-cargando", textContent: "Cargando…" }),
   ]);
   const capa = crear("div", { className: "pdf-fullscreen" });
-  const cerrar = () => {
-    capa.remove();
-    document.removeEventListener("keydown", alPulsar);
-  };
-  const alPulsar = (e) => {
-    if (e.key === "Escape") cerrar();
-  };
   capa.append(
     crear(
       "button",
       {
         className: "pdf-fullscreen-close",
         ariaLabel: "Cerrar",
-        onclick: cerrar,
+        onclick: () => history.back(),
       },
       [icono("cerrar")],
     ),
     hoja,
   );
-  document.addEventListener("keydown", alPulsar);
   document.body.append(capa);
+  history.pushState({ vista: "pdf" }, "");
 
   try {
     pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -242,6 +235,7 @@ function abrirCancion(cancion) {
   }
   cambiarPestana(primera);
   document.getElementById("songModal").style.display = "flex";
+  history.pushState({ vista: "cancion" }, "");
 }
 
 function cerrarCancion() {
@@ -280,9 +274,17 @@ function iniciar() {
   });
   document
     .querySelector(".modal-close")
-    .addEventListener("click", cerrarCancion);
+    .addEventListener("click", () => history.back());
   document.getElementById("songModal").addEventListener("click", (e) => {
-    if (e.target.id === "songModal") cerrarCancion();
+    if (e.target.id === "songModal") history.back();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && history.state?.vista) history.back();
+  });
+  window.addEventListener("popstate", (e) => {
+    const vista = e.state?.vista;
+    if (vista !== "pdf") document.querySelector(".pdf-fullscreen")?.remove();
+    if (!vista) cerrarCancion();
   });
   document
     .querySelectorAll(".tab-btn")
